@@ -1,0 +1,67 @@
+/* Glass Navigation */
+.glass-nav {
+  background: rgba(255, 250, 253, 0.72);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: 0 16px 44px rgba(236, 72, 153, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  border-radius: 24px;
+  position: relative;
+}
+
+/* Glass Surface */
+.glass-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 240, 247, 0.58));
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 48px rgba(236, 72, 153, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  border-radius: 28px;
+  position: relative;
+}
+
+/* Glass Strong */
+.glass-card--strong {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 232, 243, 0.72));
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 22px 60px rgba(236, 72, 153, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  border-radius: 32px;
+}
+
+/* Highlight Pseudo-elements */
+.glass-nav::before,
+.glass-card::before,
+.glass-card--strong::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.10) 35%, transparent 58%);
+  opacity: 0.55;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+/* Glass Pill */
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(244, 114, 182, 0.22);
+  border-radius: 999px;
+  font-size: var(--font-size-caption);
+  color: #6B3A4D;
+}
+
+/* Fallback for backdrop-filter */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-nav, .glass-card, .glass-card--strong {
+    background: var(--glass-solid-fallback);
+  }
+}
